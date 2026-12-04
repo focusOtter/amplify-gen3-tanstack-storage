@@ -1,0 +1,19 @@
+{
+  "name": "amplify-gen3-tanstack-storage",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build && npx @aws-amplifygen3/adapter-nodejs build .output --entrypoint server/index.mjs --no-trace",
+    "output_directory": ".output/.amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Anna's Dog Grooming Photos",
+      "trustedOrigins": ["http://localhost:3000", "https://preview-3zmw--amplify-gen3-tanstack-storage.amplify.app"],
+      "emailAndPassword": { "enabled": true }
+    }
+  }
+}
