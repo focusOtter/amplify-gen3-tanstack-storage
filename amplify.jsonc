@@ -12,7 +12,7 @@
   "backend": {
     "auth": {
       "appName": "Anna's Dog Grooming Photos",
-      "trustedOrigins": ["http://localhost:3000"],
+      "trustedOrigins": ["http://localhost:3000", "https://preview-3zmw--amplify-gen3-tanstack-storage.amplify.app"],
       "emailAndPassword": { "enabled": true }
     }
   }
