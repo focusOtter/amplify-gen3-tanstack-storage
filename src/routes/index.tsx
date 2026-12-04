@@ -119,7 +119,7 @@ function Files({ email, onSignOut }: { email: string; onSignOut: () => void }) {
       </div>
       <label className="upload">
         {busy ? 'Uploading…' : 'Upload a dog photo'}
-        <input type="file" accept="image/*" onChange={upload} disabled={busy} hidden />
+        <input type="file" accept="image/*" onChange={upload} disabled={busy} className="visually-hidden" />
       </label>
       {error && <p className="error">{error}</p>}
       {files.length === 0 ? (
