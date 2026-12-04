@@ -4,6 +4,7 @@ import {
   ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
+  type _Object,
 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { createServerAuth } from '@aws-amplifygen3/auth-js/server'
@@ -30,9 +31,15 @@ export async function requireUserId(request: Request): Promise<string | null> {
 const prefixFor = (userId: string) => `users/${userId}/`
 
 export async function listFiles(userId: string) {
-  const { Contents = [] } = await s3.send(
-    new ListObjectsV2Command({ Bucket: bucket(), Prefix: prefixFor(userId) }),
-  )
+  const Contents: _Object[] = []
+  let ContinuationToken: string | undefined
+  do {
+    const page = await s3.send(
+      new ListObjectsV2Command({ Bucket: bucket(), Prefix: prefixFor(userId), ContinuationToken }),
+    )
+    Contents.push(...(page.Contents ?? []))
+    ContinuationToken = page.NextContinuationToken
+  } while (ContinuationToken)
   return Promise.all(
     Contents.map(async (o) => ({
       key: o.Key!,
