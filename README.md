@@ -28,4 +28,17 @@ aws amplifygen3 integration connect s3 --arn <BucketArn output>
 aws amplifygen3 deploy
 ```
 
-Add the app's Amplify domain to the bucket CORS with `npx cdk deploy -c allowedOrigins=http://localhost:3000,https://<app domain>`.
+Add the app's Amplify domain to the bucket CORS with `npx cdk deploy -c allowedOrigins=http://localhost:3000,https://<app domain>`, and to `backend.auth.trustedOrigins` in `amplify.jsonc`.
+
+### Fallback when `integration connect s3` fails
+
+`integration connect s3` can fail with "Unable to assume the role 'AmplifyGen3ServiceRole' in your account". That account role isn't created or documented by the CLI. The live preview uses this fallback instead:
+
+```bash
+aws amplifygen3 env edit --env preview --role-permissions-mode full
+aws amplifygen3 var set BUCKET_NAME <BucketName output> -e preview
+aws amplifygen3 var set BUCKET_REGION us-east-1 -e preview
+aws amplifygen3 deploy
+```
+
+In `full` mode the app's server code gets every permission on the environment role (PowerUserAccess), not a policy scoped to the bucket, so use it only for test apps.
