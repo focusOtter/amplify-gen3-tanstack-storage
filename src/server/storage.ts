@@ -46,12 +46,22 @@ export async function listFiles(userId: string) {
   )
 }
 
-export async function createUploadUrl(userId: string, fileName: string, contentType: string) {
+export async function createUploadUrl(
+  userId: string,
+  fileName: string,
+  contentType: string,
+  contentLength: number,
+) {
   const safeName = fileName.replace(/[^\w.-]/g, '_').slice(0, 100)
   const key = `${prefixFor(userId)}${crypto.randomUUID()}-${safeName}`
   const url = await getSignedUrl(
     s3,
-    new PutObjectCommand({ Bucket: bucket(), Key: key, ContentType: contentType }),
+    new PutObjectCommand({
+      Bucket: bucket(),
+      Key: key,
+      ContentType: contentType,
+      ContentLength: contentLength,
+    }),
     { expiresIn: 300 },
   )
   return { key, url }

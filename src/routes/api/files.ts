@@ -23,10 +23,10 @@ export const Route = createFileRoute('/api/files')({
         if (!name || !type?.startsWith('image/')) {
           return Response.json({ error: 'Only image files can be uploaded' }, { status: 400 })
         }
-        if (!size || size > MAX_BYTES) {
+        if (!Number.isInteger(size) || !size || size <= 0 || size > MAX_BYTES) {
           return Response.json({ error: 'Files must be 10 MB or smaller' }, { status: 400 })
         }
-        return Response.json(await createUploadUrl(userId, name, type))
+        return Response.json(await createUploadUrl(userId, name, type, size))
       },
       DELETE: async ({ request }) => {
         const userId = await requireUserId(request)
